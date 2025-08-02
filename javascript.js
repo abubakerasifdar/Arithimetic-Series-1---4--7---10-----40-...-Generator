@@ -1,28 +1,36 @@
-// 25 line of code
+// 35 line of code 10 is logical and other is the general code 
 document.addEventListener("keydown", (e) => {
     if (e.key == "Enter") {
         myFunction();
-
     }
 })
 function myFunction() {
     let input = Number(document.getElementById('input').value);
     let result = "";
-    let count = '';
-    for (let i = 1; i <= input; i++) {
-        count += `${(i / 2)}, `;
-        console.log(i);
-    }
-    arraycount = count.split(",")
-    len = arraycount.length;
-    var Sum = 0;
-    var Series = "";
-    for (let j = 0; j < len - 1; j++) {
-        Series += arraycount[j] + "<br>"
-        Sum += Number(arraycount[j])
-        console.log(Sum, "Sum is Started");
-    }
-    result = `Your Entered: ${input} & <br> Series Upto ${input} is Following:<br> ${Series} The Total Sum of This Series is:${Sum}`;
+    let count = 1;
+    let Series = ''
+    let i = 0
+    do {
+        count = count + 3;
+        Series += count + ","
+        console.log("1," + Series);
+        i++
+    } while (count < input)
+    let finalSeries = "1," + Series;
+    let array = finalSeries.split(',')
+    let len = array.length;
+    for (k = 0; k < len - 1; k++) {
+        if(k%2==0){
+                   result += array[k] + "<br>"; 
+        }
+        else{
+            result += "-" + array[k] + "<br>";
+      }
+            console.log(array[k]);
+            console.log(result);
+     }
+
+    result = `Your Entered ${input} & Your Arithimetic Series is following: <br> ${result}`;
     document.getElementById('output').style.display = "flex";
     document.getElementById('output').innerHTML = result;
 }
